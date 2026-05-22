@@ -3757,6 +3757,30 @@ export default function VideoEditor({ onBack, initialProjectData }: { onBack?: (
                 [selectedZoomId],
         );
 
+        const handleZoomEffectModeChange = useCallback(
+                (effectMode: "2d" | "3d") => {
+                        if (!selectedZoomId) return;
+                        setZoomRegions((prev) =>
+                                prev.map((region) =>
+                                        region.id === selectedZoomId ? { ...region, effectMode } : region,
+                                ),
+                        );
+                },
+                [selectedZoomId],
+        );
+
+        const handleZoomMotion3dPresetChange = useCallback(
+                (motion3dPreset: Motion3dPreset) => {
+                        if (!selectedZoomId) return;
+                        setZoomRegions((prev) =>
+                                prev.map((region) =>
+                                        region.id === selectedZoomId ? { ...region, motion3dPreset } : region,
+                                ),
+                        );
+                },
+                [selectedZoomId],
+        );
+
         const handleZoomDelete = useCallback(
                 (id: string) => {
                         setZoomRegions((prev) => prev.filter((region) => region.id !== id));
@@ -4602,6 +4626,9 @@ export default function VideoEditor({ onBack, initialProjectData }: { onBack?: (
                                                 cameraSpringMassMultiplier,
                                                 zoomSmoothness,
                                                 zoomClassicMode,
+                                                cinematicZoom,
+                                                zoomEffectMode,
+                                                motion3dIntensity,
                                                 cursorMotionBlur,
                                                 cursorClickBounce,
                                                 cursorClickBounceDuration,
@@ -4774,6 +4801,9 @@ export default function VideoEditor({ onBack, initialProjectData }: { onBack?: (
                                                 cameraSpringMassMultiplier,
                                                 zoomSmoothness,
                                                 zoomClassicMode,
+                                                cinematicZoom,
+                                                zoomEffectMode,
+                                                motion3dIntensity,
                                                 cursorMotionBlur,
                                                 cursorClickBounce,
                                                 cursorClickBounceDuration,
@@ -6216,6 +6246,18 @@ export default function VideoEditor({ onBack, initialProjectData }: { onBack?: (
                                                                 onZoomModeChange={(mode) =>
                                                                         selectedZoomId && handleZoomModeChange(mode)
                                                                 }
+                                                                selectedZoomEffectMode={
+                                                                        selectedZoomId
+                                                                                ? (zoomRegions.find((z) => z.id === selectedZoomId)?.effectMode ?? "2d")
+                                                                                : null
+                                                                }
+                                                                onSelectedZoomEffectModeChange={handleZoomEffectModeChange}
+                                                                selectedZoomMotion3dPreset={
+                                                                        selectedZoomId
+                                                                                ? (zoomRegions.find((z) => z.id === selectedZoomId)?.motion3dPreset ?? null)
+                                                                                : null
+                                                                }
+                                                                onSelectedZoomMotion3dPresetChange={handleZoomMotion3dPresetChange}
                                                                 onZoomDelete={handleZoomDelete}
                                                                 selectedClipId={selectedClipId}
                                                                 selectedClipSpeed={

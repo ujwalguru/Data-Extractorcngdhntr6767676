@@ -14,6 +14,8 @@ export interface ZoomRegion {
         depth: ZoomDepth;
         focus: ZoomFocus;
         mode?: ZoomMode;
+        effectMode?: "2d" | "3d";
+        motion3dPreset?: Motion3dPreset;
 }
 
 export interface CursorTelemetryPoint {
